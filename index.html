@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CONNECTOR｜A+B=VOICE 虛擬展示網頁</title>
+  <meta name="description" content="以四張主視覺海報呈現四個產業，透過可點擊的連接件播放對應聲音，形成 A+B=VOICE 的音樂名片展示。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<div id="intro-screen">
+  <!-- 背景影片 -->
+  <video class="intro-video" autoplay muted loop playsinline>
+    <source src="assets/video/intro-bg.mp4" type="video/mp4" />
+    您的瀏覽器不支援影片播放。
+  </video>
+
+  <!-- 這裡只保留按鈕，英文文字全部拿掉了 -->
+  <div class="intro-content">
+    <button class="enter-btn" id="enterBtn" type="button">ENTER EXHIBITION</button>
+  </div>
+</div>
+
+<body>
+  <main class="site-shell" aria-label="CONNECTOR virtual exhibition">
+    <section class="hero-bar" aria-label="Project introduction">
+      <div>
+        <p class="eyebrow">CONNECTOR / A+B=VOICE</p>
+        <h1>四個產業 × 日常行為 × 連接件聲音</h1>
+      </div>
+      <button class="guide-button" id="guideButton" type="button" aria-expanded="false" aria-controls="guidePanel">操作說明</button>
+    </section>
+
+    <section class="concept-card" id="guidePanel" hidden>
+      <button class="close-guide" id="closeGuide" type="button" aria-label="關閉操作說明">×</button>
+      <h2>展示邏輯</h2>
+      <p><strong>A</strong> 代表產業，<strong>B</strong> 代表日常生活行為，<strong>+</strong> 是連接件，<strong>C / VOICE</strong> 是由三者轉譯出的聲音與音樂名片。</p>
+      <p>畫面中的「點這裡」為互動提示。點擊後會播放目前放入的示範音檔；日後只要替換 <code>assets/audio/</code> 裡的音檔並調整 <code>script.js</code> 的設定，即可變成正式展覽版本。</p>
+    </section>
+
+    <section class="poster-wall" aria-label="Four main visual posters">
+      <article class="poster-panel" data-panel="industry01">
+        <picture>
+          <source srcset="assets/posters/industry01_wood.webp" type="image/webp" />
+          <img src="assets/posters/industry01_wood.jpg" alt="CONNECTOR 主視覺海報 01：木質、紙材、工具式連接件構成的產業視覺" draggable="false" />
+        </picture>
+        <div class="panel-fade" aria-hidden="true"></div>
+        <div class="panel-label">
+          <span>01</span>
+          <strong>Industry A</strong>
+        </div>
+        <div class="formula-strip" aria-hidden="true">A + B = VOICE</div>
+      </article>
+
+      <article class="poster-panel" data-panel="industry02">
+        <picture>
+          <source srcset="assets/posters/industry02_pipe.webp" type="image/webp" />
+          <img src="assets/posters/industry02_pipe.jpg" alt="CONNECTOR 主視覺海報 02：管件、接頭與水管式連接件構成的產業視覺" draggable="false" />
+        </picture>
+        <div class="panel-fade" aria-hidden="true"></div>
+        <div class="panel-label">
+          <span>02</span>
+          <strong>Industry B</strong>
+        </div>
+        <div class="formula-strip" aria-hidden="true">A + B = VOICE</div>
+      </article>
+
+      <article class="poster-panel" data-panel="industry03">
+        <picture>
+          <source srcset="assets/posters/industry03_metal.webp" type="image/webp" />
+          <img src="assets/posters/industry03_metal.jpg" alt="CONNECTOR 主視覺海報 03：螺絲、彈簧、滑軌與五金式連接件構成的產業視覺" draggable="false" />
+        </picture>
+        <div class="panel-fade" aria-hidden="true"></div>
+        <div class="panel-label">
+          <span>03</span>
+          <strong>Industry C</strong>
+        </div>
+        <div class="formula-strip" aria-hidden="true">A + B = VOICE</div>
+      </article>
+
+      <article class="poster-panel" data-panel="industry04">
+        <picture>
+          <source srcset="assets/posters/industry04_textile.webp" type="image/webp" />
+          <img src="assets/posters/industry04_textile.jpg" alt="CONNECTOR 主視覺海報 04：布帶、繩結、鈕扣與拉鍊式連接件構成的產業視覺" draggable="false" />
+        </picture>
+        <div class="panel-fade" aria-hidden="true"></div>
+        <div class="panel-label">
+          <span>04</span>
+          <strong>Industry D</strong>
+        </div>
+        <div class="formula-strip" aria-hidden="true">A + B = VOICE</div>
+      </article>
+    </section>
+
+    <div class="sound-status" id="soundStatus" role="status" aria-live="polite">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>點擊任一連接件，播放它的聲音。</span>
+    </div>
+  </main>
+
+  <template id="hotspotTemplate">
+    <button class="connector-hotspot" type="button">
+      <span class="pulse-ring" aria-hidden="true"></span>
+      <span class="arrow" aria-hidden="true">↘</span>
+      <span class="hotspot-label">點這裡</span>
+    </button>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
